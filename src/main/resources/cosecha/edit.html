@@ -1,0 +1,59 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!--/*/ <th:block th:insert="~{top :: top}"></th:block> /*/-->
+
+<body>
+<div class="container">
+    <!--/*/ <th:block th:insert="~{header :: header}"></th:block> /*/-->
+
+    <!-- ============================================================= -->
+    <!-- Inicio Zona de Ajuste -->
+
+    <h2>Cosecha</h2>
+    <div>
+        <form class="form-horizontal" th:object="${entity}" th:action="@{/cosecha}" method="post">
+            <input type="hidden" th:field="*{id}"/>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Rendimiento</label>
+                <div class="col-sm-10">
+                    <input type="text" class="form-control" th:field="*{rendimiento}"/>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Fecha</label>
+                <div class="col-sm-10">
+                    <input type="date" th:field="*{fecha}" class="form-control"/>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Plantaciones</label>
+                <div class="col-sm-10">
+                    <select class="form-control" th:field="*{plantacion}">
+                        <option value="">-- Seleccionar Plantación --</option>
+                        <option th:each="plantacion : ${plantaciones}"
+                                th:value="${plantacion.id}"
+                                th:text="${plantacion.id}">
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-offset-2 col-sm-10">
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                    <a class="btn btn-default" th:href="@{/cosecha}">Cancelar</a>
+                </div>
+            </div>
+
+            <h5 style="color:red;" th:text="${message}"></h5>
+        </form>
+    </div>
+
+    <!-- Fin Zona de Ajuste -->
+</div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+    
+    <!--/*/ <th:block th:insert="~{top :: top}"></th:block> /*/-->
+
+    <body>
+
+        <div class="container">
+
+            <!--/*/ <th:block th:insert="~{header :: header}"></th:block> /*/-->
+            
+            <!-- ============================================================= -->
+            <!-- Inicio Zona de Ajuste -->
+
+            <h2>Plantaciones</h2>
+            <div>
+                <form class="form-horizontal" th:object="${entity}" th:action="@{/plantaciones}" method="post">
+                    <input type="hidden" th:field="*{id}"/>                                
+                    
+                 <!--   <div class="form-group">
+                        <label class="col-sm-2 control-label">Plataciones</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" th:field="*{plantaciones}"/>
+                        </div>                       
+                    </div> -->
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Periodo</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" th:field="*{periodo}"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">PorcentajesLotes</label>
+                        <div class="col-sm-10">
+                            <input type="number" class="form-control" th:field="*{porcentajeslote}" min="0" step="1"/>
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Fecha </label>
+                        <div class="col-sm-10">
+                            <input type="date" th:field="*{fecha}" class="form-control"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Fechacierre </label>
+                        <div class="col-sm-10">
+                            <input type="date" th:field="*{fechacierre}" class="form-control"/>
+                        </div>
+                    </div>
+
+
+
+                    <div class="form-group">
+                        <div class="col-sm-2 control-label">
+                            <label align="right" >Lote</label>
+                        </div>
+                        <div class="col-sm-10">
+                            <select  class="form-control" th:field="${entity.lote}" >
+                                <option th:each="lotes : ${lotes}"
+                                        th:value="${lotes.id}"
+                                        th:selected="${lotes.id}"
+                                        th:text="${lotes.descrip}"/>
+                            </select>
+                        </div>
+                    </div>
+
+
+            <div class="form-group">
+                        <div class="col-sm-2 control-label">
+                            <label align="right" >Cultivo</label>
+                        </div>
+                        <div class="col-sm-10">
+                            <select  class="form-control" th:field="${entity.cultivo}" >
+                                <option th:each="cultivo: ${cultivos}"
+                                        th:value="${cultivo.id}"
+                                        th:selected="${cultivo.id}"
+                                        th:text="${cultivo.descrip}"/>
+                            </select>
+                        </div>
+                    </div>
+
+
+
+                    <div class="row">
+                        <button type="submit" class="btn btn-success">Guardar</button>
+                        <a class="btn btn-default" th:href="${'/plantaciones'}">Cancelar</a>
+                    </div>
+                    <h5 style="color:red;" th:text="${message}"></h5>
+                </form>
+            </div>
+            
+            <!-- Fin Zona de Ajuste -->
+
+        </div>
+
+    </body>
+</html>

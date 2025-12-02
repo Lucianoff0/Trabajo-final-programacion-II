@@ -1,0 +1,69 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!--/*/ <th:block th:insert="~{top :: top}"></th:block> /*/-->
+
+<body>
+
+<div class="container">
+
+    <!--/*/ <th:block th:insert="~{header :: header}"></th:block> /*/-->
+
+    <h2>Compradores</h2>
+    <div>
+
+        <div class="form-group">
+
+            <form class="form-horizontal" th:object="${entity}" th:action="@{/compradores}" method="post">
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Nombre</label>
+                    <div class="col-sm-5">
+                        <input type="text" class="form-control" th:field="*{nombre}" placeholder="Nombre del comprador"/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Dirección</label>
+                    <div class="col-sm-5">
+                        <input type="text" class="form-control" th:field="*{direccion}" placeholder="Dirección"/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">CUIT</label>
+                    <div class="col-sm-5">
+                        <input type="text" class="form-control" th:field="*{cuit}" placeholder="CUIT"/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">IVA</label>
+                    <div class="col-sm-5">
+                        <input type="number" step="0.01" class="form-control" th:field="*{iva}" placeholder="IVA"/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Observación</label>
+                    <div class="col-sm-5">
+                        <textarea class="form-control" th:field="*{observacion}" placeholder="Observaciones"></textarea>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="submit" class="btn btn-success">Guardar</button>
+                        <a class="btn btn-default" th:href="@{/compradores}">Cancelar</a>
+                    </div>
+                </div>
+                <h5 style="color:red;" th:text="${message}"></h5>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>

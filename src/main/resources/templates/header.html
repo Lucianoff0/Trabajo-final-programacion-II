@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head lang="en">
+
+    </head>
+    <body>
+
+        <div class="container">
+            <div th:fragment="header">
+
+                <nav class="navbar navbar-default">
+                    <div class="container-fluid">
+                        <div class="navbar-header">
+                            <a class="navbar-brand" href="/mycompany">CULTIVOS</a>
+                        </div>
+                        <ul class="nav navbar-nav">
+                            <li class="active"><a href="/mycompany">Home</a></li>
+
+                            <li class="dropdown">
+                                <a class="dropdown-toggle" data-toggle="dropdown" href="#">General
+                                    <span class="caret"></span></a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#" th:href="@{/login}">Login</a></li>
+                                    <li><a href="#" th:href="@{/usuarios}">Usuarios</a></li>
+                                    <li><a href="#" th:href="@{/roles}">Roles</a></li>
+                                    <li><a href="#" th:href="@{/lotes}">Lotes</a></li>
+                                    <li><a href="#" th:href="@{/cultivos}">Cultivos</a></li>
+                                    <li><a href="#" th:href="@{/compradores}">Compradores</a></li>
+                                    <li><a href="#" th:href="@{/plantaciones}">Plantaciones</a></li>
+                                    <li><a href="#" th:href="@{/cosecha}">Cosecha</a></li>
+                                    <li><a href="#" th:href="@{/gastos}">Gastos</a></li>
+                                    <li><a href="#" th:href="@{/ventas}">Ventas</a></li>
+                                </ul>
+                            </li>
+
+                        </ul>
+                    </div>
+                </nav>
+
+            </div>
+        </div>
+    </body>
+</html>
